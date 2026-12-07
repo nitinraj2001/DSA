@@ -1,0 +1,89 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+
+import java.util.*;
+class Graph{
+    int vertices;
+    List<List<Integer>> adj;
+
+    Graph(int vertices){
+        this.vertices = vertices;
+        adj = new ArrayList<>();
+        for(int i=0; i<vertices; i++){
+            adj.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int vertexA, int vertexB){
+        adj.get(vertexA).add(vertexB);
+        // since the graph is undirected let's add edge in reverse also
+        adj.get(vertexB).add(vertexA);
+    }
+
+    public void bfs(int startVertex, Graph graph){
+        // we will maintain one visited boolean array for each vertex
+        boolean[] visited = new boolean[vertices];
+        Queue<Integer> queue = new LinkedList<>();
+        visited[startVertex] = true;
+        queue.offer(startVertex);
+        while(!queue.isEmpty()){
+            int currentVertex = queue.poll();
+            System.out.print(currentVertex + " ");
+            for(int vertex: graph.adj.get(currentVertex)){
+                if(!visited[vertex]){
+                    visited[vertex] = true;
+                    queue.offer(vertex);
+                }
+            }
+        }
+    }
+
+    public void dfs(int startVertex, boolean[] visited, Graph graph){
+        // 1. Add the current vertex in the visited array
+        visited[startVertex] = true;
+        // Print the currentlny traversed vertex
+        System.out.print(startVertex + " ");
+        // 2. Iterate over the negibours of current vertex and check if any negibours are not visited yet recursively call the dfs
+        for(int vertex: graph.adj.get(startVertex)){
+            if(!visited[vertex]){
+                dfs(vertex, visited, graph);
+            }
+        }
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        //System.out.println("Try clicking the Run button.");
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of vertices in grp-> ");
+        int vertices = sc.nextInt();
+        // create a graph with given vertices
+        Graph graph = new Graph(vertices);
+        System.out.print("Enter number of edges in grp-> ");
+        int edge = sc.nextInt();
+        System.out.println("---Now enter the edges one by one----");
+        for(int i = 0; i<edge; i++){
+            int vertexA = 0, vertexB = 0;
+            System.out.print("Enter " + i + " edge -> ");
+            vertexA = sc.nextInt();
+            vertexB = sc.nextInt();
+            // now add the edge in the graph
+            graph.addEdge(vertexA, vertexB);
+            System.out.println();
+        }
+
+        System.out.println("Graph representation as below::");
+        for(int i = 0; i<vertices; i++){
+            System.out.println(i + " -> " + graph.adj.get(i));
+        }
+
+        System.out.println("Breadth First Traversal--> ");
+        // Now let's traverse the graph through bfs approach
+        graph.bfs(0, graph);
+
+        System.out.println("Depth First Traversal--> ");
+        // Now let's traverse the graph through bfs approach
+        graph.dfs(0, new boolean[vertices], graph);
+        
+    }
+}
